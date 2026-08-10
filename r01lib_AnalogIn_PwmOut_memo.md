@@ -206,8 +206,13 @@ tick値が近い値(~60000)に収束し、たまたまduty%がほぼ正しく保
 
 - **ビルドエラー**: `fsl_lpadc.c`が`MSDK_REG_SECURE_ADDR`未定義でコンパイル
   エラー。新しめのSDK世代の`fsl_lpadc.c`をコピーしたが、このプロジェクトの
-  `fsl_common_arm.h`はこのマクロ追加前の版だったのが原因。upstreamの
-  非CMSE版定義（`(x)`の恒等マクロ）をそのまま`fsl_common_arm.h`に追加して解決。
+  `fsl_common_arm.h`はこのマクロ追加前の版だったのが原因。
+  当初は共通ヘッダ`fsl_common_arm.h`にupstreamの非CMSE版定義
+  （`(x)`の恒等マクロ）を追加して解決したが、これを必要とするのは
+  `fsl_lpadc.c`だけ（他ドライバでは未使用と確認済み）なので、影響範囲を
+  絞るため`fsl_common_arm.h`は元のベンダー版に戻し、代わりに
+  `fsl_lpadc.h`側（`#include "fsl_common.h"`直後）に`#ifndef`ガード付きで
+  同じ定義を追加する形に修正済み。`fsl_common_arm.h`は無改造のまま。
   他に`fsl_lpadc.c`/`.h`が参照する新世代シンボル(OFSTRIM_A/B, dual-FIFO,
   ALTB channel等)は全てMCXA153では機能マクロにより無効化される分岐内で
   あることを確認済み、実害なし。

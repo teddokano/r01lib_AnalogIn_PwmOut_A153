@@ -889,26 +889,6 @@ void MSDK_EnableCpuCycleCounter(void);
 uint32_t MSDK_GetCpuCycleCount(void);
 #endif
 
-/*!
- * @def MSDK_REG_SECURE_ADDR(x)
- * Convert the register address to the one used in secure mode.
- *
- * @def MSDK_REG_NONSECURE_ADDR(x)
- * Convert the register address to the one used in non-secure mode.
- *
- * Not present in this (older) copy of fsl_common_arm.h; added here so newer
- * driver sources (e.g. fsl_lpadc.c) that reference it still build. This
- * project does not build with TrustZone/CMSE, so both macros are the
- * identity, matching upstream's own non-CMSE fallback definition.
- */
-#if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
-#define MSDK_REG_SECURE_ADDR(x)    ((uintptr_t)(x) | (0x1UL << 28))
-#define MSDK_REG_NONSECURE_ADDR(x) ((uintptr_t)(x) & ~(0x1UL << 28))
-#else
-#define MSDK_REG_SECURE_ADDR(x)    (x)
-#define MSDK_REG_NONSECURE_ADDR(x) (x)
-#endif
-
 #if defined(__cplusplus)
 }
 #endif /* __cplusplus*/
