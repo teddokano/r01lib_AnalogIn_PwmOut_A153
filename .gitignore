@@ -17,3 +17,7 @@
 *.o
 *.a
 *.d
+*.axf
+*.elf
+*.bin
+*.hex

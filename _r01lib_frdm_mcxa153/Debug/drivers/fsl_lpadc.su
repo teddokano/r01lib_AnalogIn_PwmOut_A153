@@ -1,11 +1,11 @@
 ../drivers/fsl_clock.h:546:20:CLOCK_EnableClock	32	static
 ../drivers/fsl_clock.h:579:20:CLOCK_DisableClock	32	static
 ../drivers/fsl_reset.h:196:20:RESET_ReleasePeripheralReset	16	static
-../drivers/fsl_lpadc.h:805:20:LPADC_Enable	16	static
-../drivers/fsl_lpadc.h:847:20:LPADC_DoResetFIFO	16	static
-../drivers/fsl_lpadc.h:860:20:LPADC_DoResetConfig	16	static
-../drivers/fsl_lpadc.h:1074:24:LPADC_GetConvResultCount	16	static
-../drivers/fsl_lpadc.h:1371:20:LPADC_EnableOffsetCalibration	16	static
+../drivers/fsl_lpadc.h:817:20:LPADC_Enable	16	static
+../drivers/fsl_lpadc.h:859:20:LPADC_DoResetFIFO	16	static
+../drivers/fsl_lpadc.h:872:20:LPADC_DoResetConfig	16	static
+../drivers/fsl_lpadc.h:1086:24:LPADC_GetConvResultCount	16	static
+../drivers/fsl_lpadc.h:1383:20:LPADC_EnableOffsetCalibration	16	static
 ../drivers/fsl_lpadc.c:87:17:LPADC_GetInstance	24	static
 ../drivers/fsl_lpadc.c:121:17:LPADC_GetGainConvResult	104	static
 ../drivers/fsl_lpadc.c:151:6:LPADC_Init	24	static

@@ -226,3 +226,34 @@ tick値が近い値(~60000)に収束し、たまたまduty%がほぼ正しく保
   (`driver_examples/lpadc/polling/hardware_init.c`)通りに
   `CLOCK_SetClockDiv(kCLOCK_DivADC0, 1u)` + `CLOCK_AttachClk(kFRO12M_to_ADC0)`
   を`LPADC_Init()`前に追加して解決（[AnalogIn.cpp](_r01lib_frdm_mcxa153/source/r01lib/AnalogIn.cpp)）。
+
+## PWMピン名の変更 (2026-08-10, ユーザー指示)
+
+`io.h`の論理ピン名を、基板上のコネクタの向きに合わせて`PWM1`〜`PWM6`から
+`PWM0`〜`PWM5`（物理ピン順とは逆順）に変更:
+
+| 旧名 | 新名 | 物理ピン | submodule | channel |
+|------|------|----------|-----------|---------|
+| PWM1 | PWM5 | P3_6     | sm0       | A       |
+| PWM2 | PWM4 | P3_7     | sm0       | B       |
+| PWM3 | PWM3 | P3_8     | sm1       | A       |
+| PWM4 | PWM2 | P3_9     | sm1       | B       |
+| PWM5 | PWM1 | P3_10    | sm2       | A       |
+| PWM6 | PWM0 | P3_11    | sm2       | B       |
+
+`io.h`、`PwmOut.cpp`のピンテーブル、`PwmOut.h`のドキュメント表、
+`test_PwmOut_FRDM_MCXA153/source/main.cpp`を対応させて更新。
+
+**この過程で発見した既存の名前衝突バグ**: `_r01lib_frdm_mcxa153/source/r01device/led/LEDDriver.h`
+は`PCA9955B`等のLED駆動チップ用に`enum reg_num { ..., PWM0, PWM1, ..., PWM5(〜PWM15), ... }`
+をクラス内に3箇所持つ。同ヘッダは先頭で`r01lib.h`(→`io.h`)を include するため、
+`io.h`の`#define PWM0`〜`PWM5`が有効なままこれらの`enum`を通過し、
+プリプロセッサによる文字列置換で`enum`のエントリ名が意図しないもの
+（`io.h`側のピン定数）にすり替わる。C++的には構文エラーにならず
+コンパイルは通ってしまうため、`PCA9955B`等を使うコードが黙って
+間違ったレジスタアドレスに書き込む可能性がある、危険な潜在バグだった。
+
+同ヘッダには元々`CPU_MCXN947VDF`/`CPU_MCXN236VDF`向けに同種の衝突を
+避ける`#undef PWM0`/`#undef PWM1`のガードが既にあった（"To avoid name
+conflicts with MCXN947_cm33_core0.h"）ため、同じパターンを踏襲して
+`CPU_MCXA153VLH`の分岐を追加し、`PWM0`〜`PWM5`を`#undef`して解決。

@@ -36,7 +36,7 @@ uint8_t PwmOut::_instance_count = 0;
 namespace {
 
 struct PwmPinDescriptor {
-    int      pin;         // io.h logical pin (PWM1..PWM6)
+    int      pin;         // io.h logical pin (PWM0..PWM5)
     uint32_t port_pin;     // PORT3 pin number
     uint8_t  submodule;    // 0=sm0, 1=sm1, 2=sm2
     uint8_t  channel;      // 0=chA, 1=chB
@@ -44,12 +44,12 @@ struct PwmPinDescriptor {
 
 const PwmPinDescriptor s_pins[] = {
     //  pin    pin#  sm  ch
-    { PWM1,  6u, 0u, 0u },
-    { PWM2,  7u, 0u, 1u },
+    { PWM5,  6u, 0u, 0u },
+    { PWM4,  7u, 0u, 1u },
     { PWM3,  8u, 1u, 0u },
-    { PWM4,  9u, 1u, 1u },
-    { PWM5, 10u, 2u, 0u },
-    { PWM6, 11u, 2u, 1u },
+    { PWM2,  9u, 1u, 1u },
+    { PWM1, 10u, 2u, 0u },
+    { PWM0, 11u, 2u, 1u },
 };
 
 const clock_ip_name_t s_sm_clock[ 3 ] = { kCLOCK_GatePWMSM0, kCLOCK_GatePWMSM1, kCLOCK_GatePWMSM2 };

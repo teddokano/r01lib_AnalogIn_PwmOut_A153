@@ -6,21 +6,23 @@
  * the submodule/channel mapping verified in the IchigoJam_Z (Zephyr)
  * port for FRDM-MCXA153:
  *
- * | Port | Physical pin | FlexPWM0 submodule | Channel |
- * |------|--------------|---------------------|---------|
- * | 1    | P3_6         | sm0                 | A       |
- * | 2    | P3_7         | sm0                 | B       |
- * | 3    | P3_8         | sm1                 | A       |
- * | 4    | P3_9         | sm1                 | B       |
- * | 5    | P3_10        | sm2                 | A       |
- * | 6    | P3_11        | sm2                 | B       |
+ * | Logical pin | Physical pin | FlexPWM0 submodule | Channel |
+ * |-------------|--------------|---------------------|---------|
+ * | PWM0        | P3_11        | sm2                 | B       |
+ * | PWM1        | P3_10        | sm2                 | A       |
+ * | PWM2        | P3_9         | sm1                 | B       |
+ * | PWM3        | P3_8         | sm1                 | A       |
+ * | PWM4        | P3_7         | sm0                 | B       |
+ * | PWM5        | P3_6         | sm0                 | A       |
  *
- * These pins are dedicated PWM pins on FRDM-MCXA153 — no runtime pinmux
- * switching between GPIO/PWM is needed (unlike RP2040).
+ * PWM0..PWM5 (defined in io.h) run in reverse physical-pin order to match
+ * the on-board connector orientation. These are dedicated PWM pins on
+ * FRDM-MCXA153 — no runtime pinmux switching between GPIO/PWM is needed
+ * (unlike RP2040).
  *
  * ### Example usage
  * @code
- * PwmOut pwm( D5 );     // maps to a submodule/channel pair above
+ * PwmOut pwm( PWM0 );   // maps to a submodule/channel pair above
  * pwm.period_ms( 20 );
  * pwm.write( 0.5f );    // 50% duty
  * @endcode
