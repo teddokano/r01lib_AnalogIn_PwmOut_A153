@@ -1,0 +1,13 @@
+# MCUXpresso IDE workspace-level state (not part of any single project)
+.metadata/
+.mcuxpressoide_packages_support/
+
+# MCUXpresso IDE Thread-Aware-Debugging session logs
+*_TAD_logs/
+
+# Claude Code local session state
+.claude/
+
+# OS
+.DS_Store
+._*
