@@ -1,0 +1,11 @@
+../source/r01lib/AnalogIn.cpp:157:10:0()	48	static
+../source/r01lib/AnalogIn.cpp:149:1:AnalogIn::~AnalogIn()	16	static
+../source/r01lib/AnalogIn.cpp:149:1:virtual AnalogIn::~AnalogIn()	16	static
+../source/r01lib/AnalogIn.cpp:53:6:void AnalogIn::resolve_pin(int)	0	static
+../source/r01lib/AnalogIn.cpp:86:6:static void AnalogIn::_acquire_peripheral()	40	static
+../source/r01lib/AnalogIn.cpp:118:6:static void AnalogIn::_release_peripheral()	8	static
+../source/r01lib/AnalogIn.cpp:129:1:AnalogIn::AnalogIn(int)	56	static
+../source/r01lib/AnalogIn.cpp:157:10:uint16_t AnalogIn::sample_raw()	0	static
+../source/r01lib/AnalogIn.cpp:178:10:uint16_t AnalogIn::read_u16()	8	static
+../source/r01lib/AnalogIn.cpp:183:7:float AnalogIn::read()	8	static
+../source/r01lib/AnalogIn.cpp:188:1:AnalogIn::operator float()	8	static

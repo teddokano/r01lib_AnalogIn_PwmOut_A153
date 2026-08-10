@@ -181,7 +181,26 @@ diffなし一致を確認済み）。`fsl_pwm.c`/`.h`は追加済みのものを
 次のステップ。
 
 **→ 2026-08-10 実機確認済み**: `AnalogIn` A0〜A3で正確な電圧表示を確認
-（下記の2件の修正後）。`PwmOut`（`write()`/`period()`のPWM出力）は未確認。
+（下記の2件の修正後）。
+
+**→ 2026-08-10 `PwmOut`実機確認済み**: `test_PwmOut_FRDM_MCXA153`
+（`_r01lib_frdm_mcxa153/source/r01lib/PwmOut.cpp`のテストプログラム、
+`test_PwmOut_FRDM_MCXA153/source/main.cpp`）をロジックアナライザで確認。
+sm0を共有するPWM1/PWM2の周期(エッジ間隔)が一致することを確認済み
+（`period()`のsubmodule単位共有という設計通りの挙動）。
+
+**既知の潜在バグ（未修正、今回は非顕在化）**: `PwmOut::apply()`は
+呼び出したチャネル自身のduty register(`VAL3`/`VAL5`)しか更新しない。
+片方のチャネルが`period()`でsubmoduleのprescalerクラスを変える
+(`PWM_SetClockMode()`が呼ばれる)と、もう片方のチャネルのduty register
+は「古いprescaler基準の絶対tick値」のまま新しい周期と比較されることになり、
+2つの周期のtickスケールが大きく異なる組み合わせだとduty%が壊れる
+（最悪、常時ON/OFFに張り付く）可能性がある。今回のテスト(20ms→5ms)は
+`apply()`のprescaler探索が「65535 tick上限ギリギリまで使う」ため両方とも
+tick値が近い値(~60000)に収束し、たまたまduty%がほぼ正しく保たれた。
+体系的に直すなら、`period()`実行時に同一submoduleの「触っていない方の
+チャネル」のduty registerも新しい周期基準で再計算して書き直す必要がある
+（そのためには相手チャネルの`_pulse_us`を参照できる仕組みが要る）。
 
 ## 実機デバッグでの修正 (ユーザー側ビルド・デバッグ実施)
 

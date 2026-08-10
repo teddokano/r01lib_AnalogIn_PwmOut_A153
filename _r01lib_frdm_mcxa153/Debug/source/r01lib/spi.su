@@ -1,0 +1,7 @@
+../source/r01lib/spi.cpp:227:6:virtual void SPI::frequency(uint32_t)	8	static
+../source/r01lib/spi.cpp:239:6:virtual void SPI::mode(uint8_t)	8	static
+../source/r01lib/spi.cpp:248:10:virtual status_t SPI::write(uint8_t*, uint8_t*, int)	24	static
+../source/r01lib/spi.cpp:260:13:virtual DigitalOut* SPI::cs_manual_control(bool)	8	static
+../source/r01lib/spi.cpp:152:1:SPI::SPI(int, int, int, int)	104	static
+../source/r01lib/spi.cpp:222:1:SPI::~SPI()	8	static
+../source/r01lib/spi.cpp:222:1:virtual SPI::~SPI()	8	static

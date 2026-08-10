@@ -11,3 +11,9 @@
 # OS
 .DS_Store
 ._*
+
+# Build outputs: keep .su/.mk/.ld/.map (portable, useful reference) but
+# exclude actual binaries and machine-path-polluted dependency files.
+*.o
+*.a
+*.d
