@@ -202,6 +202,12 @@ tick値が近い値(~60000)に収束し、たまたまduty%がほぼ正しく保
 チャネル」のduty registerも新しい周期基準で再計算して書き直す必要がある
 （そのためには相手チャネルの`_pulse_us`を参照できる仕組みが要る）。
 
+**→ r01lib v0.42.0で解消済み（2026-12-05 コードで確認）**: v0.42.0の`PwmOut`は
+周期とパルス幅をsubmodule単位の共有状態(`SubmoduleState`)に保持し、
+`apply()`が使用中の両チャネルの`VAL3`/`VAL5`を現在のprescaler基準で毎回
+書き直す（「the one this PwmOut isn't on keeps its pulse width」）。
+上で提案した方針そのものの実装。実機でこのケースを狙った確認はまだしていない。
+
 ## 実機デバッグでの修正 (ユーザー側ビルド・デバッグ実施)
 
 - **ビルドエラー**: `fsl_lpadc.c`が`MSDK_REG_SECURE_ADDR`未定義でコンパイル
@@ -257,3 +263,20 @@ tick値が近い値(~60000)に収束し、たまたまduty%がほぼ正しく保
 避ける`#undef PWM0`/`#undef PWM1`のガードが既にあった（"To avoid name
 conflicts with MCXN947_cm33_core0.h"）ため、同じパターンを踏襲して
 `CPU_MCXA153VLH`の分岐を追加し、`PWM0`〜`PWM5`を`#undef`して解決。
+
+## このリポジトリの位置付け (2026-12-05)
+
+このリポジトリはA153向けにAnalogIn/PwmOutを実装・実機確認するための実験用で、
+ここでの成果はすでに本流に取り込まれている。今後の開発・修正は本流で行う。
+
+- **本流**: `teddokano/r01lib`の`v0.42.0`。mcx-arduino-coreのr01libを取り込み、
+  AnalogIn/PwmOutは5ターゲット全て(A153/A156/N236/N947/C444)に対応済み。
+  ここにある`_r01lib_frdm_mcxa153/source/r01lib/`のコピーより新しい。
+- **プロジェクト生成**: `teddokano/r01lib_prj_generator`(旧名`r01lib_prj_builder`)が
+  r01libをsubmoduleとして使う。AnalogIn/PwmOutのテストは
+  `source_files/general_tests/z_r01lib_test_AnalogIn`・`z_r01lib_test_PwmOut`
+  (全ターゲット対応版)。
+- **ここに残した未コミット変更**: A153専用ガード(`#if defined(CPU_MCXA153VLH)`)と
+  `io.h`のPWM0〜PWM5の並べ替えは、v0.42.0に取って代わられたため
+  `git stash`に退避した(`git stash list`で確認可能)。`io.h`の並べ替えは
+  v0.42.0にも同じ順で入っている。
